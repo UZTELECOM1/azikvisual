@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Az1kVisual — Official Website</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #08090c; color: #a4a6b0; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background: rgba(8, 9, 12, 0.9); border-bottom: 1px solid #1a1d24; padding: 20px 8%; display: flex; justify-content: space-between; align-items: center; position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(12px); }
+        .logo { font-size: 1.8rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: 1px; cursor: pointer; user-select: none; transition: transform 0.1s ease; }
+        .logo:active { transform: scale(0.95); }
+        .logo span { color: #00ffaa; text-shadow: 0 0 15px rgba(0, 25 170, 0.4); }
+        .nav-links a { color: #a4a6b0; text-decoration: none; font-weight: 500; transition: 0.3s; margin-left: 20px; }
+        .nav-links a:hover { color: #00ffaa; }
+        .hero { margin-top: 80px; padding: 120px 20px; text-align: center; background: radial-gradient(circle at center, #11141c 0%, #08090c 70%); flex-grow: 1; }
+        .hero h1 { font-size: 4rem; color: #ffffff; margin-bottom: 20px; font-weight: 800; }
+        .hero h1 span { color: #00ffaa; text-shadow: 0 0 30px rgba(0, 255, 170, 0.6); }
+        .hero p { font-size: 1.3rem; max-width: 600px; margin: 0 auto 40px auto; color: #6f737d; line-height: 1.6; }
+        .btn-box { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 80px; }
+        .btn { padding: 18px 40px; font-size: 1.1rem; font-weight: 700; text-decoration: none; border-radius: 12px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; border: none; }
+        .btn-dl { background-color: #00ffaa; color: #08090c; box-shadow: 0 0 25px rgba(0, 255, 170, 0.3); }
+        .btn-dl:hover { background-color: #00dd92; transform: translateY(-4px); box-shadow: 0 0 35px rgba(0, 255, 170, 0.5); }
+        .btn-tg { background-color: #171a21; color: #00ffaa; border: 1px solid rgba(0, 255, 170, 0.2); }
+        .btn-tg:hover { background-color: rgba(0, 255, 170, 0.05); transform: translateY(-4px); border-color: #00ffaa; }
+        .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 20px; }
+        .card { background-color: #11141c; border: 1px solid #1a1d24; padding: 40px 30px; border-radius: 16px; text-align: left; transition: 0.3s; }
+        .card:hover { border-color: #00ffaa; transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 255, 170, 0.05); }
+        .card h3 { color: #ffffff; font-size: 1.5rem; margin-bottom: 15px; display: flex; align-items: center; gap: 12px; }
+        .card h3 span { color: #00ffaa; }
+        .card p { font-size: 1rem; line-height: 1.6; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(4, 5, 7, 0.95); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: #11141c; border: 1px solid #1a1d24; padding: 40px; border-radius: 20px; width: 100%; max-width: 400px; text-align: left; position: relative; box-shadow: 0 0 40px rgba(0,255,170,0.1); }
+        .modal h2 { color: #ffffff; margin-bottom: 25px; font-size: 1.8rem; }
+        .close-btn { position: absolute; top: 20px; right: 20px; color: #6f737d; cursor: pointer; font-size: 1.5rem; }
+        .close-btn:hover { color: #ffffff; }
+        input[type="email"], input[type="password"], input[type="file"] { width: 100%; padding: 14px; background: #08090c; border: 1px solid #1a1d24; border-radius: 10px; color: #ffffff; margin-bottom: 20px; font-size: 1rem; outline: none; }
+        input:focus { border-color: #00ffaa; }
+        .admin-panel { display: none; }
+        .status-msg { color: #00ffaa; font-weight: bold; margin-bottom: 15px; }
+        footer { background-color: #050608; border-top: 1px solid #1a1d24; padding: 30px; text-align: center; font-size: 0.9rem; color: #4e515a; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo" onclick="secretClickTrack()">Az1k<span>Visual</span></div>
+        <div class="nav-links"><a href="https://t.me" target="_blank">Telegram</a></div>
+    </header>
+    <section class="hero">
+        <h1><span>Az1kVisual</span> Mod</h1>
+        <p>Minecraft vizual olamini daxshatli neon effektlar va maksimal FPS barqarorligi bilan noldan o'zgartiring!</p>
+        <div class="btn-box">
+            <a id="downloadBtn" href="#" class="btn btn-dl" onclick="handleDownload(event)">📥 Modni Yuklab Olish</a>
+            <a href="https://t.me" class="btn btn-tg" target="_blank">💬 Telegram Kanalimiz</a>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3><span>⚡️</span> Ultra Optimizatsiya</h3>
+                <p>Eng kuchsiz kompyuterlarda ham FPS muammolarini unuting. Kodlar maksimal darajada optimallashgan.</p>
+            </div>
+            <div class="card">
+                <h3><span>🌌</span> Neon Vizuallar</h3>
+                <p>O'yin ichidagi yorug'lik va render tizimini MuxaClient kabi jozibali neon ko'rinishga olib keladi.</p>
+            </div>
+            <div class="card">
+                <h3><span>⚙️</span> Fabric 1.16.5</h3>
+                <p>Loom tizimida xatoliklarsiz va crashlarsiz ishlashi kafolatlangan mualliflik modifikatsiyasi.</p>
+            </div>
+        </div>
+    </section>
+    <footer>&copy; 2026 @Az1kDev. All rights reserved.</footer>
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdmin()">&times;</span>
+            <div id="loginForm">
+                <h2>Admin Login</h2>
+                <input type="email" id="emailInput" placeholder="Email kiriting">
+                <input type="password" id="passInput" placeholder="Parol kiriting">
+                <button class="btn btn-dl" style="width: 100%;" onclick="checkLogin()">Kirish</button>
+            </div>
+            <div id="adminPanel" class="admin-panel">
+                <h2>Modni Yangilash</h2>
+                <div id="status" class="status-msg">Hozirgi fayl: Standart</div>
+                <input type="file" id="fileInput" accept=".jar">
+                <button class="btn btn-dl" style="width: 100%;" onclick="uploadMod()">Yangi Faylni Saqlash</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        let modFileName = localStorage.getItem('modName') || "Az1kVisual-1.0-SNAPSHOT.jar";
+        let modFileData = localStorage.getItem('modData') || "";
+        function updateDownloadButton() {
+            const btn = document.getElementById('downloadBtn');
+            if(modFileData) { btn.href = modFileData; btn.download = modFileName; } else { btn.href = "https://t.me"; }
+        }
+        updateDownloadButton();
+        function handleDownload(e) { if(!modFileData) { alert("Admin hali yangi .jar faylini yuklamadi. Telegram kanalga yo'naltirilasiz!"); } }
+        let clickCount = 0; let lastClickTime = 0;
+        function secretClickTrack() {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime < 600) { clickCount++; } else { clickCount = 1; }
+            lastClickTime = currentTime;
+            if (clickCount === 5) { clickCount = 0; openAdmin(); }
+        }
+        function openAdmin() { document.getElementById('adminModal').style.display = 'flex'; }
+        function closeAdmin() { 
+            document.getElementById('adminModal').style.display = 'none'; 
+            document.getElementById('loginForm').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('emailInput').value = ''; document.getElementById('passInput').value = '';
+        }
+        function checkLogin() {
+            const email = document.getElementById('emailInput').value; const pass = document.getElementById('passInput').value;
+            if(email === "negrkarlo@Gmail.com" && pass === "azimjonuzbek") {
+                document.getElementById('loginForm').style.display = 'none'; document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('status').innerText = "Tizimga kirildi! Fayl: " + modFileName;
+            } else { alert("Xato! Login yoki Parol noto'g'ri."); }
+        }
+        function uploadMod() {
+            const fileInput = document.getElementById('fileInput');
+            if(fileInput.files.length === 0) { alert("Iltimos, avval .jar faylini tanlang!"); return; }
+            const file = fileInput.files; const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('modName', file.name); localStorage.setItem('modData', e.target.result);
+                modFileName = file.name; modFileData = e.target.result; updateDownloadButton();
+                document.getElementById('status').innerText = "Muvaffaqiyatli yangilandi: " + file.name;
+                alert("Mod saytda muvaffaqiyatli yangilandi!");
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
